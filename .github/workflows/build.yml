@@ -1,0 +1,28 @@
+name: Build APK
+on: workflow_dispatch
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Unzip source
+        run: unzip -q -o ./*.zip
+      - uses: actions/setup-java@v4
+        with: { distribution: temurin, java-version: '17' }
+      - uses: android-actions/setup-android@v3
+      - uses: gradle/actions/setup-gradle@v4
+        with: { gradle-version: '8.9' }
+      - name: Fetch Nastaliq font (optional)
+        continue-on-error: true
+        working-directory: ShehzadUrduKeyboard
+        run: |
+          mkdir -p app/src/main/assets/fonts
+          curl -fL -o app/src/main/assets/fonts/nastaliq.ttf "https://github.com/google/fonts/raw/main/ofl/notonastaliqurdu/NotoNastaliqUrdu%5Bwght%5D.ttf" || true
+          if [ ! -s app/src/main/assets/fonts/nastaliq.ttf ] || [ "$(stat -c%s app/src/main/assets/fonts/nastaliq.ttf)" -lt 100000 ]; then rm -f app/src/main/assets/fonts/nastaliq.ttf; fi
+      - name: Build debug APK
+        working-directory: ShehzadUrduKeyboard
+        run: gradle assembleDebug
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ShehzadUrduKeyboard-debug-apk
+          path: ShehzadUrduKeyboard/app/build/outputs/apk/debug/*.apk
