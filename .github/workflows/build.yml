@@ -6,7 +6,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - name: Unzip source
-        run: unzip -q -o "./Shehzad_Urdu_Keyboard_Source_v1_9_1.zip"
+        run: unzip -q -o "./Shehzad_Urdu_Keyboard_v1_9_3_Engine_Assets_Staging.zip"
       - uses: actions/setup-java@v4
         with: { distribution: temurin, java-version: '17' }
       - name: Prepare Android SDK
