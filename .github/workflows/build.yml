@@ -58,4 +58,4 @@ jobs:
           VERSION: 3.0.${{ github.run_number }}
         run: |
           cp ShehzadUrduKeyboard/app/build/outputs/apk/debug/*.apk ShehzadKeyboard.apk
-          gh release create "v$VERSION" ShehzadKeyboard.apk --title "v$VERSION"
+          gh release create "v$VERSION" ShehzadKeyboard.apk --title "v$VERSION" --prerelease
