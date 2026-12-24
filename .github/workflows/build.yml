@@ -7,6 +7,18 @@ jobs:
       - uses: actions/checkout@v4
       - name: Unzip source
         run: unzip -q -o "./shehzad-Keyboard-integrated.zip"
+      - name: Add Ghazals and Books links
+        working-directory: ShehzadUrduKeyboard
+        run: |
+          F=app/src/main/java/pk/shehzad/urdukeyboard/MainActivity.java
+          sed -i 's|"Urdu Ghazals",v->toast("Coming soon")|"Urdu Ghazals",v->openUrl("https://urdupoetrycorner.com/")|' "$F"
+          sed -i 's|"Urdu Books",v->toast("Coming soon")|"Urdu Books",v->openUrl("https://openlibrary.org/")|' "$F"
+          grep -q 'private void openUrl' "$F" || sed -i 's|^    private void toast(String s){|    private void openUrl(String u){try{startActivity(new Intent(Intent.ACTION_VIEW,android.net.Uri.parse(u)));}catch(Exception e){toast("Browser not found");}}\n    private void toast(String s){|' "$F"
+          grep -q 'openUrl("https://urdupoetrycorner.com/")' "$F" || { echo "Ghazals tile not found in MainActivity"; exit 1; }
+          grep -q 'openUrl("https://openlibrary.org/")' "$F" || { echo "Books tile not found in MainActivity"; exit 1; }
+      - name: Inline voice typing (in-keyboard dictation)
+        working-directory: ShehzadUrduKeyboard
+        run: python3 "$GITHUB_WORKSPACE/voice_patch.py"
       - uses: actions/setup-java@v4
         with: { distribution: temurin, java-version: '17' }
       - name: Prepare Android SDK
