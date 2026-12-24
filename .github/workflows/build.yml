@@ -5,11 +5,8 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - name: Unzip newest source
-        run: |
-          LATEST=$(ls -1 Shehzad_Urdu_Keyboard_Source_v*.zip | sort -V | tail -1)
-          echo "Building from $LATEST"
-          unzip -q -o "./$LATEST"
+      - name: Unzip source
+        run: unzip -q -o "./shehzad-Keyboard-integrated.zip"
       - uses: actions/setup-java@v4
         with: { distribution: temurin, java-version: '17' }
       - name: Prepare Android SDK
