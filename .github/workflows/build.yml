@@ -30,6 +30,9 @@ jobs:
       - name: Inline voice typing (in-keyboard dictation)
         working-directory: ShehzadUrduKeyboard
         run: python3 "$GITHUB_WORKSPACE/voice_patch.py"
+      - name: Add my own words
+        working-directory: ShehzadUrduKeyboard
+        run: python3 "$GITHUB_WORKSPACE/my_words.py"
       - uses: actions/setup-java@v4
         with: { distribution: temurin, java-version: '17' }
       - name: Prepare Android SDK
