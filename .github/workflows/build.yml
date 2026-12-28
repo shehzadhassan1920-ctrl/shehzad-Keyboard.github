@@ -50,6 +50,8 @@ jobs:
           if [ ! -s app/src/main/assets/fonts/nastaliq.ttf ] || [ "$(stat -c%s app/src/main/assets/fonts/nastaliq.ttf)" -lt 100000 ]; then rm -f app/src/main/assets/fonts/nastaliq.ttf; fi
       - name: Build debug APK
         working-directory: ShehzadUrduKeyboard
+        env:
+          ORG_GRADLE_PROJECT_ROMAN_URDU_AI_ENDPOINT: ${{ vars.ROMAN_URDU_AI_ENDPOINT }}
         run: gradle assembleDebug
       - uses: actions/upload-artifact@v4
         with:
