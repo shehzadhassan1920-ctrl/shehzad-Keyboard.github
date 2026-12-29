@@ -1,8 +1,9 @@
 {
   "enabled": true,
   "maintenance": false,
-  "latestVersion": "3.0.62",
+  "latestVersion": "3.0.67",
   "forceUpdate": true,
   "updateUrl": "https://github.com/shehzadhassan1920-ctrl/shehzad-Keyboard.github/releases/latest/download/ShehzadKeyboard.apk",
-  "message": "A new version is available. Please update to continue."
+  "message": "A new version is available. Please update to continue.",
+  "webUrl": "https://shehzadeditpics.github.io/keyboard.html#download"
 }
