@@ -39,6 +39,9 @@ jobs:
       - name: Add my own words
         working-directory: ShehzadUrduKeyboard
         run: python3 "$GITHUB_WORKSPACE/my_words.py"
+      - name: Add keyboard setup guide
+        working-directory: ShehzadUrduKeyboard
+        run: python3 "$GITHUB_WORKSPACE/setup_guide.py"
       - uses: actions/setup-java@v4
         with: { distribution: temurin, java-version: '17' }
       - name: Prepare Android SDK
