@@ -18,6 +18,12 @@ jobs:
           [[ "$VERSION" =~ ^[0-9]+(\.[0-9]+){0,3}$ ]] || { echo "Bad version"; exit 1; }
           sed -i "s/versionCode [0-9]*/versionCode $((100 + GITHUB_RUN_NUMBER))/; s/versionName '[^']*'/versionName '$VERSION'/" app/build.gradle
           sed -i "s|__CONTROL_REPO__|$GITHUB_REPOSITORY|" app/src/main/kotlin/com/roalyr/customkeyboardengine/RemoteControl.kt
+      - name: Update button opens my website
+        working-directory: ShehzadUrduKeyboard
+        run: |
+          F=app/src/main/kotlin/com/roalyr/customkeyboardengine/RemoteControl.kt
+          sed -i 's|.putString("updateUrl", url)|.putString("updateUrl", j.optString("webUrl").takeIf { it.startsWith("https://shehzadeditpics.github.io/") } ?: url)|' "$F"
+          grep -q 'optString("webUrl")' "$F" || { echo "Update link line not found"; exit 1; }
       - name: Add Ghazals and Books links
         working-directory: ShehzadUrduKeyboard
         run: |
@@ -64,3 +70,16 @@ jobs:
         run: |
           cp ShehzadUrduKeyboard/app/build/outputs/apk/debug/*.apk ShehzadKeyboard.apk
           gh release create "v$VERSION" ShehzadKeyboard.apk --title "v$VERSION"
+      - name: Announce update to the app
+        env:
+          VERSION: 3.0.${{ github.run_number }}
+        run: |
+          git checkout -- control.json
+          git pull --rebase --autostash origin "$GITHUB_REF_NAME"
+          jq --arg v "$VERSION" '.latestVersion=$v | .webUrl="https://shehzadeditpics.github.io/keyboard.html#download"' control.json > control.tmp
+          mv control.tmp control.json
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add control.json
+          git commit -m "Announce version $VERSION"
+          git push origin "HEAD:$GITHUB_REF_NAME"
